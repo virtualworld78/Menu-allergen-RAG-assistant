@@ -968,6 +968,111 @@
     .chat-dock-toggle svg { width: 14px; height: 14px; transition: transform 0.3s; }
     .chat-dock.expanded .chat-dock-toggle svg { transform: rotate(180deg); }
 
+    /* Header action buttons (reset, minimize, close) — only visible when expanded */
+    .chat-dock-actions {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .chat-dock.expanded .chat-dock-actions { display: flex; }
+    .chat-dock.expanded .chat-dock-toggle { display: none; } /* hide chevron when expanded — replaced by action group */
+
+    .chat-action-btn {
+      width: 30px; height: 30px;
+      background: rgba(253, 248, 238, 0.12);
+      border: none;
+      color: var(--cream);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .chat-action-btn:hover { background: rgba(253, 248, 238, 0.25); }
+    .chat-action-btn:active { transform: scale(0.94); }
+    .chat-action-btn svg { width: 15px; height: 15px; }
+    .chat-action-btn.close:hover { background: rgba(255, 99, 71, 0.5); }
+
+    /* Mobile-only "back to menu" label */
+    .chat-mobile-back {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(253, 248, 238, 0.12);
+      border: none;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: auto;
+      transition: background 0.15s;
+    }
+    .chat-mobile-back:hover { background: rgba(253, 248, 238, 0.22); }
+    .chat-mobile-back svg { width: 16px; height: 16px; }
+
+    /* Confirm reset dialog overlay */
+    .reset-confirm {
+      position: absolute;
+      top: 56px; /* below header */
+      left: 12px; right: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(45, 38, 32, 0.18);
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .reset-confirm.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .reset-confirm-text {
+      font-size: 13px;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .reset-confirm-text strong { color: var(--brick); }
+    .reset-confirm-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .reset-confirm-btn {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .reset-confirm-btn.cancel {
+      background: var(--white);
+      color: var(--charcoal-soft);
+      border-color: var(--border);
+    }
+    .reset-confirm-btn.cancel:hover { background: var(--cream-warm); }
+    .reset-confirm-btn.confirm {
+      background: var(--brick);
+      color: var(--cream);
+      border-color: var(--brick);
+    }
+    .reset-confirm-btn.confirm:hover { background: var(--brick-dark); }
+
     .chat-collapsed-prompt {
       padding: 12px 14px;
       cursor: pointer;
@@ -1222,6 +1327,10 @@
         max-height: 100vh;
         border-radius: 0;
       }
+      /* When chat is expanded on mobile, show prominent back button and hide redundant brand info */
+      .chat-dock.expanded .chat-mobile-back { display: inline-flex; }
+      .chat-dock.expanded .chat-dock-avatar { display: none; }
+      .chat-dock.expanded .chat-dock-info { display: none; }
       #questionInput { font-size: 16px; }
     }
   </style>
@@ -1319,14 +1428,40 @@
   <!-- ============== CHAT DOCK ============== -->
   <div class="chat-dock" id="chatDock">
     <div class="chat-dock-header" id="chatHeader">
+      <button class="chat-mobile-back" id="chatMobileBack" aria-label="Back to menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Menu
+      </button>
       <div class="chat-dock-avatar">H</div>
       <div class="chat-dock-info">
         <div class="chat-dock-title">Menu Assistant</div>
         <div class="chat-dock-subtitle">Ask about ingredients & allergens</div>
       </div>
-      <button class="chat-dock-toggle" id="chatToggle" aria-label="Expand or collapse chat">
+      <!-- Collapsed-only: chevron to expand -->
+      <button class="chat-dock-toggle" id="chatToggle" aria-label="Expand chat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
       </button>
+      <!-- Expanded-only: 3 action buttons -->
+      <div class="chat-dock-actions">
+        <button class="chat-action-btn" id="chatResetBtn" aria-label="Reset conversation" title="Reset conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 21v-5h5"/></svg>
+        </button>
+        <button class="chat-action-btn" id="chatMinimizeBtn" aria-label="Minimize chat" title="Minimize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="chat-action-btn close" id="chatCloseBtn" aria-label="Close chat" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reset confirmation dialog (hidden by default) -->
+    <div class="reset-confirm" id="resetConfirm" role="dialog" aria-modal="true" aria-label="Confirm reset">
+      <div class="reset-confirm-text">Clear this <strong>conversation</strong>? Your chat history will be lost.</div>
+      <div class="reset-confirm-actions">
+        <button class="reset-confirm-btn cancel" id="resetCancelBtn">Cancel</button>
+        <button class="reset-confirm-btn confirm" id="resetConfirmBtn">Yes, reset</button>
+      </div>
     </div>
 
     <div class="chat-collapsed-prompt" id="collapsedPrompt">
@@ -1520,6 +1655,12 @@
       setTimeout(() => inputEl.focus(), 200);
     }
     function collapseChat() {
+      hideResetConfirm();
+      chatDock.classList.remove("expanded");
+    }
+    function closeChat() {
+      // Same as collapse on desktop; on mobile also takes user "back to menu"
+      hideResetConfirm();
       chatDock.classList.remove("expanded");
     }
     function toggleChat() {
@@ -1527,14 +1668,80 @@
       else expandChat();
     }
     chatHeader.addEventListener("click", (e) => {
-      if (e.target.closest(".chat-dock-toggle")) return;
-      toggleChat();
+      // Don't toggle if clicking any header button or the back/action group
+      if (e.target.closest(".chat-dock-toggle, .chat-dock-actions, .chat-mobile-back")) return;
+      // Only allow header-click-to-expand from the collapsed state
+      // (when expanded, header clicks shouldn't accidentally close the chat)
+      if (!chatDock.classList.contains("expanded")) expandChat();
     });
     chatToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleChat();
     });
     collapsedPrompt.addEventListener("click", expandChat);
+
+    // New: minimize button (same as collapse — just keeps the dock visible)
+    document.getElementById("chatMinimizeBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      collapseChat();
+    });
+
+    // New: close button (acts like collapse — small card stays so chat is still reachable)
+    document.getElementById("chatCloseBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeChat();
+    });
+
+    // New: mobile back button
+    document.getElementById("chatMobileBack").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeChat();
+    });
+
+    // ===================== Reset conversation =====================
+    const resetConfirmEl = document.getElementById("resetConfirm");
+    const resetCancelBtnEl = document.getElementById("resetCancelBtn");
+    const resetConfirmBtnEl = document.getElementById("resetConfirmBtn");
+
+    function showResetConfirm() {
+      resetConfirmEl.classList.add("show");
+    }
+    function hideResetConfirm() {
+      resetConfirmEl.classList.remove("show");
+    }
+    function performReset() {
+      // Clear all messages
+      messagesEl.innerHTML = "";
+      // Re-insert the welcome message
+      const welcome = document.createElement("div");
+      welcome.className = "welcome-message";
+      welcome.id = "welcomeMessage";
+      welcome.innerHTML = `
+        <div class="namaste">नमस्ते</div>
+        <div class="greeting">Welcome to Harvest House</div>
+        <div class="welcome-divider"><span>✦</span></div>
+        <p>Tap any dish or ingredient to ask about it. Or just ask me anything about the menu.</p>
+      `;
+      messagesEl.appendChild(welcome);
+      // Update the welcomeEl reference so addMessage() finds it
+      window._welcomeRef = welcome;
+      // Bring back the suggestion chips
+      if (suggestionsEl) suggestionsEl.style.display = "flex";
+      hideResetConfirm();
+    }
+
+    document.getElementById("chatResetBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      showResetConfirm();
+    });
+    resetCancelBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideResetConfirm();
+    });
+    resetConfirmBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      performReset();
+    });
 
     // ===================== Recipe loading =====================
     async function loadRecipes() {
@@ -1775,8 +1982,13 @@
     detailOverlay.addEventListener("click", closeDetail);
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        if (detailPanel.classList.contains("open")) closeDetail();
-        else if (chatDock.classList.contains("expanded")) collapseChat();
+        if (resetConfirmEl.classList.contains("show")) {
+          hideResetConfirm();
+        } else if (detailPanel.classList.contains("open")) {
+          closeDetail();
+        } else if (chatDock.classList.contains("expanded")) {
+          collapseChat();
+        }
       }
     });
 
@@ -1793,7 +2005,9 @@
 
     // ===================== Chat =====================
     function addMessage(text, role) {
-      if (welcomeEl && welcomeEl.parentNode) welcomeEl.remove();
+      // Look up welcome element by id each time so this works after a reset
+      const currentWelcome = document.getElementById("welcomeMessage");
+      if (currentWelcome && currentWelcome.parentNode) currentWelcome.remove();
       if (suggestionsEl) suggestionsEl.style.display = "none";
       const div = document.createElement("div");
       div.className = `message ${role}`;

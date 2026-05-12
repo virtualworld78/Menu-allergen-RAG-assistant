@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvest House — Ask About Our Menu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #2c2c2a;
+      --muted: #6b6a64;
+      --accent: #8b5a2b;
+      --accent-light: #f3ead9;
+      --border: #e5e1d8;
+      --user-bubble: #8b5a2b;
+      --user-text: #ffffff;
+      --bot-bubble: #ffffff;
+      --warning: #b85c2b;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .message.user {
+      align-self: flex-end;
+      background: var(--user-bubble);
+      color: var(--user-text);
+      border-bottom-right-radius: 4px;
+    }
+    .message.bot {
+      align-self: flex-start;
+      background: var(--bot-bubble);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .message.bot strong { font-weight: 600; }
+
+    .sources {
+      align-self: flex-start;
+      max-width: 85%;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -6px;
+      padding: 0 14px;
+    }
+
+    .thinking {
+      align-self: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+      padding: 4px 14px;
+    }
+    .thinking::after {
+      content: "▌";
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    form {
+      padding: 12px 16px 8px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      outline: none;
+      font-family: inherit;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+    button {
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    footer {
+      padding: 6px 16px 14px;
+      background: var(--surface);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    footer strong { color: var(--warning); }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+    }
+    .empty-state h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .empty-state ul {
+      list-style: none;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .empty-state li {
+      padding: 6px 12px;
+      margin: 6px auto;
+      background: var(--accent-light);
+      border-radius: 16px;
+      display: inline-block;
+      cursor: pointer;
+      color: var(--accent);
+    }
+    .empty-state li:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌾 Harvest House</h1>
+    <p>Ask about our menu, ingredients, and allergens</p>
+  </header>
+
+  <div id="messages">
+    <div class="empty-state" id="emptyState">
+      <h2>What can I help you with?</h2>
+      <p>Tap a question to start, or type your own.</p>
+      <ul>
+        <li data-q="What dishes are vegetarian?">What's vegetarian?</li>
+        <li data-q="I have a peanut allergy. What can I order?">I have a peanut allergy</li>
+        <li data-q="Is the garden salad gluten free?">Gluten-free options?</li>
+        <li data-q="What's in the pad thai?">What's in the pad thai?</li>
+      </ul>
+    </div>
+  </div>
+
+  <form id="askForm">
+    <input
+      type="text"
+      id="questionInput"
+      placeholder="Ask about ingredients, allergens, or dishes..."
+      autocomplete="off"
+      required
+      maxlength="500"
+    />
+    <button type="submit" id="sendBtn">Ask</button>
+  </form>
+
+  <footer>
+    For severe allergies, please <strong>confirm with our kitchen staff</strong> before ordering.
+  </footer>
+
+  <script>
+    // Configuration — change this one line when you deploy to Railway
+    const API_URL = window.location.origin;
+
+    const messagesEl = document.getElementById("messages");
+    const emptyStateEl = document.getElementById("emptyState");
+    const formEl = document.getElementById("askForm");
+    const inputEl = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // Suggestion chips populate the input box
+    document.querySelectorAll(".empty-state li").forEach(li => {
+      li.addEventListener("click", () => {
+        inputEl.value = li.dataset.q;
+        inputEl.focus();
+      });
+    });
+
+    function addMessage(text, role) {
+      // Hide the empty state on first message
+      if (emptyStateEl) emptyStateEl.remove();
+
+      const div = document.createElement("div");
+      div.className = `message ${role}`;
+      // Convert **bold** markdown to <strong> — Claude often uses this
+      div.innerHTML = escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function addSources(recipes) {
+      if (!recipes || recipes.length === 0) return;
+      const div = document.createElement("div");
+      div.className = "sources";
+      div.textContent = "📋 Based on: " + recipes.join(", ");
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function addThinking() {
+      const div = document.createElement("div");
+      div.className = "thinking";
+      div.textContent = "Thinking";
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function askQuestion(question) {
+      addMessage(question, "user");
+      const thinkingEl = addThinking();
+      sendBtn.disabled = true;
+      inputEl.disabled = true;
+
+      try {
+        const res = await fetch(`${API_URL}/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+
+        thinkingEl.remove();
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const msg = errData.detail || "Sorry, something went wrong. Please ask our staff.";
+          addMessage(msg, "bot");
+          return;
+        }
+
+        const data = await res.json();
+        addMessage(data.answer, "bot");
+        addSources(data.retrieved_recipes);
+      } catch (err) {
+        thinkingEl.remove();
+        addMessage(
+          "I can't reach the menu service right now. Please ask our staff or try again in a moment.",
+          "bot"
+        );
+        console.error(err);
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    formEl.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = inputEl.value.trim();
+      if (!q) return;
+      inputEl.value = "";
+      askQuestion(q);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "id": "garden-salad-lemon-vinaigrette",
+  "name": "Garden Salad with Lemon Vinaigrette",
+  "category": "salad",
+  "description": "Mixed greens, cherry tomatoes, cucumber, and red onion tossed in a bright lemon-olive oil vinaigrette.",
+  "ingredients": [
+    {"name": "mixed greens", "contains": []},
+    {"name": "cherry tomatoes", "contains": []},
+    {"name": "cucumber", "contains": []},
+    {"name": "red onion", "contains": []},
+    {"name": "carrot", "contains": []},
+    {"name": "olive oil", "contains": []},
+    {"name": "lemon juice", "contains": []},
+    {"name": "dijon mustard", "contains": ["mustard", "sulphites"]},
+    {"name": "garlic", "contains": []},
+    {"name": "salt", "contains": []},
+    {"name": "black pepper", "contains": []}
+  ],
+  "allergens_present": ["mustard", "sulphites"],
+  "allergens_may_contain": ["tree_nuts", "sesame", "gluten"],
+  "dietary_tags": ["vegan", "vegetarian", "gluten_free_option"],
+  "nutrition": {
+    "calories_kcal": 180,
+    "sodium_mg": 320,
+    "serving_size": "1 bowl (220g)"
+  },
+  "preparation_notes": "Prepared at a station shared with bread, tree nuts, and sesame seeds. Can be made mustard-free on request by omitting the dijon and using a plain lemon-oil dressing.",
+  "last_updated": "2026-05-12",
+  "verified_by": "Chef Marco"
+}

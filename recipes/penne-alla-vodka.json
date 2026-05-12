@@ -1,0 +1,31 @@
+{
+  "id": "penne-alla-vodka",
+  "name": "Penne alla Vodka",
+  "category": "pasta",
+  "description": "Penne pasta in a creamy tomato-vodka sauce, finished with parmesan and fresh basil.",
+  "ingredients": [
+    {"name": "penne pasta", "contains": ["gluten"]},
+    {"name": "san marzano tomatoes", "contains": []},
+    {"name": "heavy cream", "contains": ["milk"]},
+    {"name": "vodka", "contains": []},
+    {"name": "parmesan cheese", "contains": ["milk"]},
+    {"name": "garlic", "contains": []},
+    {"name": "shallots", "contains": []},
+    {"name": "olive oil", "contains": []},
+    {"name": "fresh basil", "contains": []},
+    {"name": "salt", "contains": []},
+    {"name": "black pepper", "contains": []},
+    {"name": "red pepper flakes", "contains": []}
+  ],
+  "allergens_present": ["gluten", "milk"],
+  "allergens_may_contain": ["eggs", "tree_nuts"],
+  "dietary_tags": ["vegetarian"],
+  "nutrition": {
+    "calories_kcal": 620,
+    "sodium_mg": 880,
+    "serving_size": "1 plate (350g)"
+  },
+  "preparation_notes": "Cooked in a shared kitchen where eggs, tree nuts, and shellfish are also handled. Pasta cooked in water shared with other gluten-containing pastas.",
+  "last_updated": "2026-05-12",
+  "verified_by": "Chef Marco"
+}

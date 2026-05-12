@@ -1,0 +1,34 @@
+{
+  "id": "thai-shrimp-pad-thai",
+  "name": "Thai Shrimp Pad Thai",
+  "category": "noodles",
+  "description": "Stir-fried rice noodles with shrimp, egg, bean sprouts, and crushed peanuts in a tangy tamarind sauce.",
+  "ingredients": [
+    {"name": "rice noodles", "contains": []},
+    {"name": "shrimp", "contains": ["crustaceans"]},
+    {"name": "egg", "contains": ["eggs"]},
+    {"name": "crushed peanuts", "contains": ["peanuts"]},
+    {"name": "bean sprouts", "contains": []},
+    {"name": "scallions", "contains": []},
+    {"name": "garlic", "contains": []},
+    {"name": "tamarind paste", "contains": []},
+    {"name": "fish sauce", "contains": ["fish"]},
+    {"name": "soy sauce", "contains": ["soybeans", "gluten"]},
+    {"name": "palm sugar", "contains": []},
+    {"name": "vegetable oil", "contains": []},
+    {"name": "lime", "contains": []},
+    {"name": "dried shrimp", "contains": ["crustaceans"]},
+    {"name": "preserved radish", "contains": ["sulphites"]}
+  ],
+  "allergens_present": ["crustaceans", "eggs", "peanuts", "fish", "soybeans", "gluten", "sulphites"],
+  "allergens_may_contain": ["tree_nuts", "sesame"],
+  "dietary_tags": [],
+  "nutrition": {
+    "calories_kcal": 720,
+    "sodium_mg": 1450,
+    "serving_size": "1 plate (380g)"
+  },
+  "preparation_notes": "Wok is shared with dishes containing tree nuts and sesame oil. Soy sauce used contains wheat (gluten). Cannot be made fully peanut-free on request as it is a defining ingredient.",
+  "last_updated": "2026-05-12",
+  "verified_by": "Chef Marco"
+}

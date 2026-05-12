@@ -1,0 +1,64 @@
+{
+  "id": "rabdi-gulab-jamun",
+  "name": "Rabdi Gulab Jamun",
+  "category": "dessert",
+  "price_usd": 7.99,
+  "available_during": "all day",
+  "description": "Soft, juicy Gulab Jamuns served with rich and creamy Rabdi.",
+  "ingredients": [
+    {
+      "name": "milk solids (khoya)",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "wheat flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "rabdi (thickened milk)",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "sugar syrup",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "saffron",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "rose water",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen with dairy, tree nuts, and wheat. Many desserts contain milk and ghee. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

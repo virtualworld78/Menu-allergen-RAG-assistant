@@ -1,0 +1,54 @@
+{
+  "id": "raitha",
+  "name": "Raitha",
+  "category": "rice",
+  "price_usd": 1.99,
+  "available_during": "all day",
+  "description": "Cooling yogurt side with spices, cucumber, or onions.",
+  "ingredients": [
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "cucumber",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "salt",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    },
+    {
+      "name": "green chilies",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

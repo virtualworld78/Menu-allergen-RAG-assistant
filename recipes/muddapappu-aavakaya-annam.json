@@ -1,0 +1,54 @@
+{
+  "id": "muddapappu-aavakaya-annam",
+  "name": "Muddapappu Aavakaya Annam",
+  "category": "rice",
+  "price_usd": 10.99,
+  "available_during": "all day",
+  "description": "Soft rice with creamy muddapappu (yellow dal), spicy aavakaya pickle, and ghee.",
+  "ingredients": [
+    {
+      "name": "steamed rice",
+      "contains": []
+    },
+    {
+      "name": "muddapappu (yellow lentils)",
+      "contains": []
+    },
+    {
+      "name": "aavakaya (mango pickle)",
+      "contains": []
+    },
+    {
+      "name": "mustard oil",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "red chilies",
+      "contains": []
+    },
+    {
+      "name": "fenugreek seeds",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

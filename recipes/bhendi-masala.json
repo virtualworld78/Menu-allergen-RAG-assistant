@@ -1,0 +1,79 @@
+{
+  "id": "bhendi-masala",
+  "name": "Bhendi Masala",
+  "category": "curry",
+  "price_usd": 12.99,
+  "available_during": "all day",
+  "description": "Slit okra in sauce of tomatoes, onions, peanuts, sesame, coriander, and tamarind.",
+  "ingredients": [
+    {
+      "name": "okra (bhendi)",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "peanuts",
+      "contains": [
+        "peanuts"
+      ]
+    },
+    {
+      "name": "sesame seeds",
+      "contains": [
+        "sesame"
+      ]
+    },
+    {
+      "name": "coriander",
+      "contains": []
+    },
+    {
+      "name": "tamarind",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "turmeric",
+      "contains": []
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    },
+    {
+      "name": "steamed rice",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "peanuts",
+    "sesame"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. Contains peanuts and sesame as primary ingredients. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

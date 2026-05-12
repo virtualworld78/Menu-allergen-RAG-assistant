@@ -1,0 +1,44 @@
+{
+  "id": "butter-roti",
+  "name": "Butter Roti",
+  "category": "bread",
+  "price_usd": 3.49,
+  "available_during": "all day",
+  "description": "Whole wheat flatbread finished with melted butter.",
+  "ingredients": [
+    {
+      "name": "whole wheat flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "butter",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "water",
+      "contains": []
+    },
+    {
+      "name": "salt",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Made from wheat flour (gluten). Prepared in a shared kitchen with dairy and tree nuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

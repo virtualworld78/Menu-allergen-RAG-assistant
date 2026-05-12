@@ -1,0 +1,52 @@
+{
+  "id": "curry-combo",
+  "name": "Curry Combo",
+  "category": "biryani",
+  "price_usd": 13.99,
+  "available_during": "11am-4pm",
+  "description": "A flavorful lunch featuring one authentic curry paired with aromatic biryani, complemented by fresh salad and soft bread.",
+  "ingredients": [
+    {
+      "name": "chosen curry (varies)",
+      "contains": []
+    },
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "biryani spices",
+      "contains": []
+    },
+    {
+      "name": "salad",
+      "contains": []
+    },
+    {
+      "name": "naan",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "contains_meat_possible"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. Components vary by curry choice; ask staff for details. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

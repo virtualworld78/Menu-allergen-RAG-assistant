@@ -1,0 +1,54 @@
+{
+  "id": "plain-naan",
+  "name": "Plain Naan",
+  "category": "bread",
+  "price_usd": 2.99,
+  "available_during": "all day",
+  "description": "Soft tandoor-baked naan.",
+  "ingredients": [
+    {
+      "name": "all-purpose flour (maida)",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "sugar",
+      "contains": []
+    },
+    {
+      "name": "baking powder",
+      "contains": []
+    },
+    {
+      "name": "salt",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Made from wheat flour (gluten). Prepared in a shared kitchen with dairy and tree nuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

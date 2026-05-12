@@ -1,0 +1,67 @@
+{
+  "id": "konaseema-kodi-pakodi",
+  "name": "Konaseema Kodi Pakodi",
+  "category": "appetizer",
+  "price_usd": 13.99,
+  "available_during": "all day",
+  "description": "Boneless chicken marinated in masalas with cashews, fried into golden brown nuggets.",
+  "ingredients": [
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "corn flour",
+      "contains": []
+    },
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [],
+  "dietary_tags": [],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. Contains cashews (tree nut) as a primary ingredient. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

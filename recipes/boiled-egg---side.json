@@ -1,0 +1,31 @@
+{
+  "id": "boiled-egg---side",
+  "name": "Boiled Egg - Side",
+  "category": "rice",
+  "price_usd": 0.99,
+  "available_during": "all day",
+  "description": "Fresh egg boiled.",
+  "ingredients": [
+    {
+      "name": "egg",
+      "contains": [
+        "eggs"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "eggs"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

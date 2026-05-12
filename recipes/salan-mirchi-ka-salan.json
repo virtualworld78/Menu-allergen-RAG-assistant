@@ -1,0 +1,73 @@
+{
+  "id": "salan-mirchi-ka-salan",
+  "name": "Salan (Mirchi Ka Salan)",
+  "category": "rice",
+  "price_usd": 1.99,
+  "available_during": "all day",
+  "description": "Hyderabadi curry of green chilies, peanuts, sesame seeds, coconut, tamarind.",
+  "ingredients": [
+    {
+      "name": "green chilies",
+      "contains": []
+    },
+    {
+      "name": "peanuts",
+      "contains": [
+        "peanuts"
+      ]
+    },
+    {
+      "name": "sesame seeds",
+      "contains": [
+        "sesame"
+      ]
+    },
+    {
+      "name": "coconut",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "tamarind",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "curry leaves",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "peanuts",
+    "sesame",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "milk"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. Contains peanuts, sesame, and coconut (tree nut). spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

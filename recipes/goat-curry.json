@@ -1,0 +1,78 @@
+{
+  "id": "goat-curry",
+  "name": "Goat Curry",
+  "category": "curry",
+  "price_usd": 16.99,
+  "available_during": "all day",
+  "description": "Goat with coriander, cumin, black pepper, turmeric and other spices. Served with steamed rice.",
+  "ingredients": [
+    {
+      "name": "goat meat with bone",
+      "contains": []
+    },
+    {
+      "name": "coriander powder",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "black pepper",
+      "contains": []
+    },
+    {
+      "name": "turmeric",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "steamed rice",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

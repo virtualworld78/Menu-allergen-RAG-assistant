@@ -1,0 +1,78 @@
+{
+  "id": "paneer-pulao",
+  "name": "Paneer Pulao",
+  "category": "biryani",
+  "price_usd": 15.99,
+  "available_during": "all day",
+  "description": "Basmati rice with golden-fried paneer cubes and aromatic spices.",
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "paneer",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "cinnamon",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "cloves",
+      "contains": []
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "mint",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

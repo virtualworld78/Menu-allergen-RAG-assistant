@@ -1,0 +1,76 @@
+{
+  "id": "chicken-dum-biryani",
+  "name": "Chicken Dum Biryani",
+  "category": "biryani",
+  "price_usd": 16.49,
+  "available_during": "all day",
+  "description": "Hyderabadi dum biryani with chicken and 30+ spices, slow-cooked 75 minutes.",
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "chicken with bone",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "biryani spice blend (30+ spices)",
+      "contains": []
+    },
+    {
+      "name": "mint",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    },
+    {
+      "name": "saffron",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": false,
+  "verified_by": "AI-generated v1 — needs chef review"
+}

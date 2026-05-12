@@ -1,0 +1,56 @@
+{
+  "id": "ulavacharu-side",
+  "name": "Ulavacharu (Side)",
+  "category": "rice",
+  "price_usd": 3.99,
+  "available_during": "all day",
+  "description": "Andhra horse gram lentil soup, tangy and smoky.",
+  "ingredients": [
+    {
+      "name": "horse gram (ulavalu)",
+      "contains": []
+    },
+    {
+      "name": "tamarind",
+      "contains": []
+    },
+    {
+      "name": "curry leaves",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "red chilies",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "mustard seeds",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

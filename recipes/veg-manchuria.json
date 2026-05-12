@@ -1,0 +1,67 @@
+{
+  "id": "veg-manchuria",
+  "name": "Veg Manchuria",
+  "category": "appetizer",
+  "price_usd": 11.99,
+  "available_during": "all day",
+  "description": "Mixed vegetables in soy-based Indo-Chinese sauce.",
+  "ingredients": [
+    {
+      "name": "mixed vegetables (cabbage, carrot, beans)",
+      "contains": []
+    },
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "corn flour",
+      "contains": []
+    },
+    {
+      "name": "soy sauce",
+      "contains": [
+        "soybeans",
+        "gluten"
+      ]
+    },
+    {
+      "name": "chili sauce",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "scallions",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "soybeans"
+  ],
+  "allergens_may_contain": [
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

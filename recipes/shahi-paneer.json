@@ -1,0 +1,80 @@
+{
+  "id": "shahi-paneer",
+  "name": "Shahi Paneer",
+  "category": "curry",
+  "price_usd": 14.99,
+  "available_during": "all day",
+  "description": "Rich, creamy North Indian dish with paneer, cashews, cream, and aromatic spices.",
+  "ingredients": [
+    {
+      "name": "paneer",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "heavy cream",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "saffron",
+      "contains": []
+    },
+    {
+      "name": "steamed rice",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

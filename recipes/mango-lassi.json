@@ -1,0 +1,48 @@
+{
+  "id": "mango-lassi",
+  "name": "Mango Lassi",
+  "category": "beverage",
+  "price_usd": 5.99,
+  "available_during": "all day",
+  "description": "Mango pulp, yogurt, sugar, and cardamom blended smooth and chilled.",
+  "ingredients": [
+    {
+      "name": "mango pulp",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "sugar",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared at a station shared with dairy beverages. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "rayalaseema-karam-gobi",
+  "name": "Rayalaseema Karam Gobi",
+  "category": "appetizer",
+  "price_usd": 11.99,
+  "available_during": "all day",
+  "description": "Spiced cauliflower deep-fried and tossed in bold Rayalaseema masala.",
+  "ingredients": [
+    {
+      "name": "cauliflower",
+      "contains": []
+    },
+    {
+      "name": "corn flour",
+      "contains": []
+    },
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "curry leaves",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten"
+  ],
+  "allergens_may_contain": [
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

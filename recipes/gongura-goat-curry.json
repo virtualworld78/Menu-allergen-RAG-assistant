@@ -1,0 +1,64 @@
+{
+  "id": "gongura-goat-curry",
+  "name": "Gongura Goat Curry",
+  "category": "curry",
+  "price_usd": 17.99,
+  "available_during": "all day",
+  "description": "Andhra delicacy with goat cooked in Gongura (Red Sorrel) leaves and spices.",
+  "ingredients": [
+    {
+      "name": "goat meat with bone",
+      "contains": []
+    },
+    {
+      "name": "gongura leaves (red sorrel)",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "red chilies",
+      "contains": []
+    },
+    {
+      "name": "turmeric",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "Andhra spice blend",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

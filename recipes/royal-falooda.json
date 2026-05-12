@@ -1,0 +1,65 @@
+{
+  "id": "royal-falooda",
+  "name": "Royal Falooda",
+  "category": "dessert",
+  "price_usd": 6.99,
+  "available_during": "all day",
+  "description": "Rose syrup, vermicelli, sweet basil seeds, milk, often with ice cream.",
+  "ingredients": [
+    {
+      "name": "rose syrup",
+      "contains": []
+    },
+    {
+      "name": "wheat vermicelli",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "sweet basil seeds (sabja)",
+      "contains": []
+    },
+    {
+      "name": "milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ice cream",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "sugar",
+      "contains": []
+    },
+    {
+      "name": "pistachios",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "almonds",
+      "contains": [
+        "tree_nuts"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen with dairy, tree nuts, and wheat. Many desserts contain milk and ghee. Contains wheat vermicelli (gluten), dairy, and tree nuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

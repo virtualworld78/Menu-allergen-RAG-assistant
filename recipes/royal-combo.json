@@ -1,0 +1,56 @@
+{
+  "id": "royal-combo",
+  "name": "Royal Combo",
+  "category": "biryani",
+  "price_usd": 15.99,
+  "available_during": "11am-4pm",
+  "description": "A premium lunch with appetizer, one authentic curry, and aromatic biryani with salad and bread.",
+  "ingredients": [
+    {
+      "name": "chosen appetizer (varies)",
+      "contains": []
+    },
+    {
+      "name": "chosen curry (varies)",
+      "contains": []
+    },
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "biryani spices",
+      "contains": []
+    },
+    {
+      "name": "salad",
+      "contains": []
+    },
+    {
+      "name": "naan",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "contains_meat_possible"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. Components vary; ask staff for specific choices and allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

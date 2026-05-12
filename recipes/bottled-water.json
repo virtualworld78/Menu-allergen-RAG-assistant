@@ -1,0 +1,28 @@
+{
+  "id": "bottled-water",
+  "name": "Bottled Water",
+  "category": "beverage",
+  "price_usd": 1.0,
+  "available_during": "all day",
+  "description": "Purified or mineral bottled water.",
+  "ingredients": [
+    {
+      "name": "water",
+      "contains": []
+    }
+  ],
+  "allergens_present": [],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared at a station shared with dairy beverages. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

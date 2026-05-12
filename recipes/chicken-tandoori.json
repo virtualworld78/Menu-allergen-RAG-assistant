@@ -1,0 +1,60 @@
+{
+  "id": "chicken-tandoori",
+  "name": "Chicken Tandoori",
+  "category": "tandoor",
+  "price_usd": 17.99,
+  "available_during": "all day",
+  "description": "Bone-in chicken leg/thigh marinated in yogurt and spices, grilled in tandoor.",
+  "ingredients": [
+    {
+      "name": "bone-in chicken leg and thigh",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "lemon juice",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    },
+    {
+      "name": "turmeric",
+      "contains": []
+    },
+    {
+      "name": "kasuri methi",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Cooked in a shared tandoor oven with breads (wheat/gluten) and other meats. Marinated using yogurt (dairy). spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

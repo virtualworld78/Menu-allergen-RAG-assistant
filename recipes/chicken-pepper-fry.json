@@ -1,0 +1,56 @@
+{
+  "id": "chicken-pepper-fry",
+  "name": "Chicken Pepper Fry",
+  "category": "appetizer",
+  "price_usd": 13.99,
+  "available_during": "all day",
+  "description": "Boneless chicken marinated and tandoor cooked — essentially boneless tandoori chicken.",
+  "ingredients": [
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "black pepper",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "lemon juice",
+      "contains": []
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

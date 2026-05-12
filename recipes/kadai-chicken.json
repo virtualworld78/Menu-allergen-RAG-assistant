@@ -1,0 +1,70 @@
+{
+  "id": "kadai-chicken",
+  "name": "Kadai Chicken",
+  "category": "curry",
+  "price_usd": 14.99,
+  "available_during": "all day",
+  "description": "Chicken in creamy tomato and onion gravy.",
+  "ingredients": [
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "bell peppers",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "kadai masala",
+      "contains": []
+    },
+    {
+      "name": "kasuri methi",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "steamed rice",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

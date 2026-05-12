@@ -1,0 +1,80 @@
+{
+  "id": "chicken-fry-piece-pulao",
+  "name": "Chicken Fry Piece Pulao",
+  "category": "biryani",
+  "price_usd": 16.99,
+  "available_during": "all day",
+  "description": "Marinated fried chicken pieces with aromatic basmati rice cooked with spices.",
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "chicken with bone",
+      "contains": []
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "cinnamon",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "cloves",
+      "contains": []
+    },
+    {
+      "name": "mint",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

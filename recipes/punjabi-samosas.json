@@ -1,0 +1,75 @@
+{
+  "id": "punjabi-samosas",
+  "name": "Punjabi Samosas",
+  "category": "appetizer",
+  "price_usd": 5.99,
+  "available_during": "all day",
+  "description": "Crispy pastry filled with spiced potatoes and peas, served with tamarind/mint chutney.",
+  "ingredients": [
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "potatoes",
+      "contains": []
+    },
+    {
+      "name": "green peas",
+      "contains": []
+    },
+    {
+      "name": "cumin seeds",
+      "contains": []
+    },
+    {
+      "name": "coriander",
+      "contains": []
+    },
+    {
+      "name": "garam masala",
+      "contains": []
+    },
+    {
+      "name": "green chilies",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    },
+    {
+      "name": "tamarind chutney",
+      "contains": []
+    },
+    {
+      "name": "mint chutney",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten"
+  ],
+  "allergens_may_contain": [
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

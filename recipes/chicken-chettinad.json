@@ -1,0 +1,76 @@
+{
+  "id": "chicken-chettinad",
+  "name": "Chicken Chettinad",
+  "category": "curry",
+  "price_usd": 14.99,
+  "available_during": "all day",
+  "description": "South Indian dish with coconut milk, poppy seeds, cardamom, black pepper in sauce.",
+  "ingredients": [
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "coconut milk",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "poppy seeds",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "black pepper",
+      "contains": []
+    },
+    {
+      "name": "fennel",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "curry leaves",
+      "contains": []
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "tomatoes",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "steamed rice",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy, tree nuts, and wheat are also handled. Pan and utensils may be shared with other dishes. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

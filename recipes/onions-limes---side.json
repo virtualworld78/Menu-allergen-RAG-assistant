@@ -1,0 +1,32 @@
+{
+  "id": "onions-limes---side",
+  "name": "Onions/Limes - Side",
+  "category": "rice",
+  "price_usd": 0.99,
+  "available_during": "all day",
+  "description": "Fresh onions and lime wedges.",
+  "ingredients": [
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "lime",
+      "contains": []
+    }
+  ],
+  "allergens_present": [],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegan",
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

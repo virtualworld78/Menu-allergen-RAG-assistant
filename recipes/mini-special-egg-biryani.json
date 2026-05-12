@@ -1,0 +1,75 @@
+{
+  "id": "mini-special-egg-biryani",
+  "name": "Mini Special Egg Biryani",
+  "category": "biryani",
+  "price_usd": 8.99,
+  "available_during": "11am-4pm",
+  "description": "Fried boiled eggs layered with fragrant basmati rice and aromatic spices.",
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "boiled egg",
+      "contains": [
+        "eggs"
+      ]
+    },
+    {
+      "name": "yogurt",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "onions",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "biryani spice blend",
+      "contains": []
+    },
+    {
+      "name": "mint",
+      "contains": []
+    },
+    {
+      "name": "cilantro",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "eggs",
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "sweet-pongal",
+  "name": "Sweet Pongal",
+  "category": "dessert",
+  "price_usd": 7.99,
+  "available_during": "all day",
+  "description": "South Indian festive dish with rice, moong lentils, ghee, jaggery, cardamom, and nuts.",
+  "ingredients": [
+    {
+      "name": "rice",
+      "contains": []
+    },
+    {
+      "name": "moong lentils (yellow dal)",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "jaggery",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "cashews",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "raisins",
+      "contains": []
+    },
+    {
+      "name": "milk",
+      "contains": [
+        "milk"
+      ]
+    }
+  ],
+  "allergens_present": [
+    "milk",
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen with dairy, tree nuts, and wheat. Many desserts contain milk and ghee. Contains tree nuts (cashews) and dairy. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

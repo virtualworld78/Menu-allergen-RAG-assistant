@@ -1,0 +1,54 @@
+{
+  "id": "meetha-paan",
+  "name": "Meetha Paan",
+  "category": "dessert",
+  "price_usd": 2.99,
+  "available_during": "all day",
+  "description": "Sweet paan with fennel seeds, dates, rose petals, and cardamom.",
+  "ingredients": [
+    {
+      "name": "betel leaf",
+      "contains": []
+    },
+    {
+      "name": "fennel seeds",
+      "contains": []
+    },
+    {
+      "name": "dates",
+      "contains": []
+    },
+    {
+      "name": "rose petal preserve (gulkand)",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "sweetened coconut",
+      "contains": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "name": "candied fruit",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "tree_nuts"
+  ],
+  "allergens_may_contain": [
+    "gluten",
+    "milk"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen with dairy, tree nuts, and wheat. Many desserts contain milk and ghee. Contains coconut (FDA tree nut). spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

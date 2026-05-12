@@ -1,0 +1,62 @@
+{
+  "id": "mini-bezawada-boneless-chicken-fried-rice",
+  "name": "Mini Bezawada Boneless Chicken Fried Rice",
+  "category": "biryani",
+  "price_usd": 8.99,
+  "available_during": "11am-4pm",
+  "description": "Spicy Indo-Chinese fusion with boneless chicken and Bezawada spices.",
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "contains": []
+    },
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "soy sauce",
+      "contains": [
+        "soybeans",
+        "gluten"
+      ]
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "green chilies",
+      "contains": []
+    },
+    {
+      "name": "scallions",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    },
+    {
+      "name": "Bezawada spice blend",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "soybeans"
+  ],
+  "allergens_may_contain": [
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Prepared in a shared kitchen where dairy (ghee, yogurt), tree nuts (cashews), and wheat (naan, roti) are also handled. Spice blends may share equipment with other allergens. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "gongura-rice-with-mirchi-bajji",
+  "name": "Gongura Rice with Mirchi Bajji",
+  "category": "rice",
+  "price_usd": 12.99,
+  "available_during": "all day",
+  "description": "Tangy Gongura Rice with crispy Mirchi Bajji.",
+  "ingredients": [
+    {
+      "name": "steamed rice",
+      "contains": []
+    },
+    {
+      "name": "gongura leaves",
+      "contains": []
+    },
+    {
+      "name": "green chilies (bajji mirchi)",
+      "contains": []
+    },
+    {
+      "name": "chickpea flour (besan) batter",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil for frying",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "tamarind",
+      "contains": []
+    }
+  ],
+  "allergens_present": [],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in shared kitchen with dairy, tree nuts, and gluten-containing items. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

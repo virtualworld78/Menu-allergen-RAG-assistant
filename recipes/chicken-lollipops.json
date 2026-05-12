@@ -1,0 +1,68 @@
+{
+  "id": "chicken-lollipops",
+  "name": "Chicken Lollipops",
+  "category": "appetizer",
+  "price_usd": 13.99,
+  "available_during": "all day",
+  "description": "Indo-Chinese chicken wings frenched into drumettes, marinated and deep-fried.",
+  "ingredients": [
+    {
+      "name": "chicken wings",
+      "contains": []
+    },
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "corn flour",
+      "contains": []
+    },
+    {
+      "name": "soy sauce",
+      "contains": [
+        "soybeans",
+        "gluten"
+      ]
+    },
+    {
+      "name": "chili sauce",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "red chili powder",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    },
+    {
+      "name": "vinegar",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "soybeans"
+  ],
+  "allergens_may_contain": [
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

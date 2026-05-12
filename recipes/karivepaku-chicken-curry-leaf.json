@@ -1,0 +1,53 @@
+{
+  "id": "karivepaku-chicken-curry-leaf",
+  "name": "Karivepaku Chicken (Curry Leaf)",
+  "category": "appetizer",
+  "price_usd": 13.99,
+  "available_during": "all day",
+  "description": "Spicy aromatic South Indian chicken with curry leaves, peppercorns, and fragrant spices.",
+  "ingredients": [
+    {
+      "name": "boneless chicken",
+      "contains": []
+    },
+    {
+      "name": "curry leaves (karivepaku)",
+      "contains": []
+    },
+    {
+      "name": "black pepper",
+      "contains": []
+    },
+    {
+      "name": "garlic",
+      "contains": []
+    },
+    {
+      "name": "ginger",
+      "contains": []
+    },
+    {
+      "name": "red chilies",
+      "contains": []
+    },
+    {
+      "name": "cumin",
+      "contains": []
+    },
+    {
+      "name": "vegetable oil",
+      "contains": []
+    }
+  ],
+  "allergens_present": [],
+  "allergens_may_contain": [
+    "gluten",
+    "milk",
+    "tree_nuts"
+  ],
+  "dietary_tags": [],
+  "preparation_notes": "Fried in shared oil with other dishes. Prepared in a shared kitchen with dairy, tree nuts, wheat, and peanuts. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

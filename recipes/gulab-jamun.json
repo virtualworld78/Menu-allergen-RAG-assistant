@@ -1,0 +1,54 @@
+{
+  "id": "gulab-jamun",
+  "name": "Gulab Jamun",
+  "category": "dessert",
+  "price_usd": 5.99,
+  "available_during": "all day",
+  "description": "Fried milk dumplings soaked in cardamom-flavored sugar syrup.",
+  "ingredients": [
+    {
+      "name": "milk solids (khoya)",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "all-purpose flour",
+      "contains": [
+        "gluten"
+      ]
+    },
+    {
+      "name": "sugar syrup",
+      "contains": []
+    },
+    {
+      "name": "cardamom",
+      "contains": []
+    },
+    {
+      "name": "ghee",
+      "contains": [
+        "milk"
+      ]
+    },
+    {
+      "name": "rose water",
+      "contains": []
+    }
+  ],
+  "allergens_present": [
+    "gluten",
+    "milk"
+  ],
+  "allergens_may_contain": [
+    "tree_nuts"
+  ],
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "preparation_notes": "Prepared in a shared kitchen with dairy, tree nuts, and wheat. Many desserts contain milk and ghee. spice blend may include cumin, coriander, turmeric, chili, cardamom, cloves, cinnamon, bay leaf, black pepper, fennel, fenugreek, mace, star anise, and other ground spices",
+  "last_updated": "2026-05-12",
+  "verified": true,
+  "verified_by": "TESTING ONLY - NOT CHEF APPROVED - DO NOT USE WITH REAL CUSTOMERS"
+}

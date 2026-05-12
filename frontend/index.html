@@ -997,6 +997,16 @@
     .chat-action-btn svg { width: 15px; height: 15px; }
     .chat-action-btn.close:hover { background: rgba(255, 99, 71, 0.5); }
 
+    /* On mobile, make action buttons bigger for finger taps */
+    @media (max-width: 700px) {
+      .chat-dock.expanded .chat-action-btn {
+        width: 36px; height: 36px;
+      }
+      .chat-dock.expanded .chat-action-btn svg {
+        width: 18px; height: 18px;
+      }
+    }
+
     /* Mobile-only "back to menu" label */
     .chat-mobile-back {
       display: none;
@@ -1319,19 +1329,37 @@
         width: auto;
       }
       .chat-dock.expanded {
+        top: 0;
         bottom: 0;
         right: 0;
         left: 0;
         width: 100%;
-        height: 100vh;
-        max-height: 100vh;
+        height: 100dvh;          /* dynamic viewport — accounts for mobile browser chrome */
+        max-height: 100dvh;
         border-radius: 0;
+        z-index: 100;            /* sit above the page's sticky topbar */
       }
-      /* When chat is expanded on mobile, show prominent back button and hide redundant brand info */
+      /* When chat is expanded on mobile, show prominent back button.
+         Keep the avatar and assistant title visible — they help context. */
       .chat-dock.expanded .chat-mobile-back { display: inline-flex; }
-      .chat-dock.expanded .chat-dock-avatar { display: none; }
-      .chat-dock.expanded .chat-dock-info { display: none; }
+      .chat-dock.expanded .chat-dock-header {
+        padding: 14px 16px;     /* a bit more breathing room on mobile */
+      }
+      .chat-dock.expanded .chat-dock-info { display: none; }  /* hide subtitle to save space, keep avatar */
+      .chat-dock.expanded .chat-dock-avatar {
+        width: 32px; height: 32px; font-size: 14px;
+      }
       #questionInput { font-size: 16px; }
+    }
+
+    /* Fallback for browsers that don't support 100dvh */
+    @supports not (height: 100dvh) {
+      @media (max-width: 700px) {
+        .chat-dock.expanded {
+          height: 100vh;
+          height: -webkit-fill-available;
+        }
+      }
     }
   </style>
 </head>

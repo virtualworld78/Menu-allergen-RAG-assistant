@@ -3,36 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harvest House — Authentic Andhra & Hyderabadi Cuisine</title>
-  <meta name="description" content="Harvest House serves authentic Andhra, Hyderabadi, and Indian cuisine. Ask our menu assistant about dishes, ingredients, and allergens." />
+  <title>Harvest House — Menu & Assistant</title>
+  <meta name="description" content="Harvest House authentic Andhra & Hyderabadi cuisine. Browse menu and ask our AI assistant about ingredients and allergens." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Indian restaurant palette */
-      --saffron: #C9591E;
-      --saffron-dark: #A4451A;
+      --maroon: #6B1F14;
+      --maroon-dark: #4D1409;
       --curry-red: #8B2C1E;
-      --curry-red-dark: #6B1F14;
+      --saffron: #C9591E;
+      --saffron-light: #E07A3C;
+      --turmeric: #D4A24C;
+      --gold: #C9A661;
       --cream: #FBF4E8;
       --cream-warm: #F5EAD3;
+      --cream-deep: #EFE0BF;
       --charcoal: #2A2522;
-      --charcoal-soft: #4A4541;
-      --gold: #D4A24C;
-      --sage: #5C7548;
-      --border: #E5D9C2;
+      --charcoal-soft: #5A5249;
+      --muted: #8B7F6E;
+      --border: #DDC9A6;
+      --border-soft: #EBDFC4;
       --white: #ffffff;
+      --sage: #5C7548;
+      --leaf: #6B8E4E;
 
-      /* Chat-specific */
-      --user-bubble: var(--curry-red);
-      --user-text: var(--white);
-      --bot-bubble: var(--white);
-      --bot-text: var(--charcoal);
+      /* allergen colors — distinct, accessible */
+      --a-milk: #6B7FB8;
+      --a-gluten: #B8853F;
+      --a-egg: #D4A24C;
+      --a-nuts: #8B5A3C;
+      --a-peanut: #B85C2B;
+      --a-fish: #4A8FAF;
+      --a-shellfish: #C45A6B;
+      --a-soy: #5C7548;
+      --a-sesame: #8B7355;
     }
 
     html { scroll-behavior: smooth; }
@@ -41,156 +51,313 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--cream);
       color: var(--charcoal);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* ===== HERO SECTION ===== */
-    .hero {
-      background: linear-gradient(135deg, var(--curry-red-dark) 0%, var(--curry-red) 50%, var(--saffron) 100%);
+    /* ============ TOP BAR ============ */
+    .topbar {
+      background: linear-gradient(180deg, var(--maroon-dark) 0%, var(--maroon) 100%);
       color: var(--cream);
-      padding: 48px 24px 56px;
-      text-align: center;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--gold);
       position: relative;
-      overflow: hidden;
     }
-    /* Subtle pattern overlay - geometric Indian-inspired */
-    .hero::before {
+    /* Block-print inspired divider pattern */
+    .topbar::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(212, 162, 76, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(212, 162, 76, 0.08) 0%, transparent 40%);
-      pointer-events: none;
-    }
-    .hero-content {
-      max-width: 720px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .hero-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .hero-logo::before,
-    .hero-logo::after {
-      content: "";
-      width: 36px;
-      height: 1px;
+      left: 0; right: 0; bottom: -3px;
+      height: 3px;
       background: var(--gold);
-      opacity: 0.6;
+      background-image: linear-gradient(90deg,
+        transparent 0%, transparent 48%,
+        rgba(0,0,0,0.15) 48%, rgba(0,0,0,0.15) 52%,
+        transparent 52%, transparent 100%);
+      background-size: 24px 100%;
     }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 7vw, 56px);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-    .hero-tagline {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(16px, 2.5vw, 20px);
-      color: var(--cream-warm);
-      margin-bottom: 24px;
-      font-weight: 500;
-    }
-    .hero-description {
-      font-size: 15px;
-      max-width: 560px;
-      margin: 0 auto;
-      color: rgba(251, 244, 232, 0.92);
-    }
-    .hero-stats {
+    .brand {
       display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-top: 32px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
     }
-    .hero-stat {
-      text-align: center;
-    }
-    .hero-stat-number {
+    .brand-name {
       font-family: 'Playfair Display', serif;
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 700;
-      color: var(--gold);
+      letter-spacing: 0.5px;
       line-height: 1;
     }
-    .hero-stat-label {
+    .brand-tagline {
       font-size: 11px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--cream-warm);
-      margin-top: 4px;
+      color: var(--turmeric);
       opacity: 0.9;
     }
-
-    /* ===== INTRO SECTION ===== */
-    .intro {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px 24px;
-      text-align: center;
-    }
-    .intro-eyebrow {
+    .topbar-info {
+      margin-left: auto;
       font-size: 12px;
+      color: var(--cream-warm);
+      opacity: 0.85;
+      text-align: right;
+      line-height: 1.4;
+    }
+    .topbar-info strong { color: var(--turmeric); font-weight: 600; }
+
+    /* ============ LAYOUT ============ */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 0;
+      height: calc(100vh - 60px);
+      max-height: calc(100vh - 60px);
+      position: relative;
+    }
+    .layout::before {
+      content: "";
+      position: absolute;
+      top: 16px; bottom: 16px;
+      left: calc(100% - 420px);
+      width: 2px;
+      background-image: repeating-linear-gradient(
+        180deg,
+        var(--gold) 0px, var(--gold) 4px,
+        transparent 4px, transparent 10px
+      );
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ============ MENU PANE (LEFT) ============ */
+    .menu-pane {
+      overflow-y: auto;
+      padding: 20px 28px 40px;
+      background: var(--cream);
+    }
+    .menu-pane::-webkit-scrollbar { width: 8px; }
+    .menu-pane::-webkit-scrollbar-track { background: var(--cream-warm); }
+    .menu-pane::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .menu-pane::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .menu-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .menu-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.1;
+    }
+    .menu-title-eyebrow {
+      font-size: 10px;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--saffron);
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
-    .intro h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(26px, 4vw, 34px);
-      font-weight: 700;
-      color: var(--charcoal);
-      margin-bottom: 12px;
-    }
-    .intro p {
-      font-size: 15px;
-      color: var(--charcoal-soft);
-      max-width: 580px;
-      margin: 0 auto 16px;
-    }
-    .intro-note {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 8px 16px;
-      background: var(--cream-warm);
-      border-left: 3px solid var(--gold);
-      font-size: 13px;
-      color: var(--charcoal-soft);
-      text-align: left;
-      border-radius: 4px;
+    .menu-stats {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
     }
 
-    /* ===== CHAT SECTION ===== */
-    .chat-wrapper {
-      max-width: 720px;
-      margin: 0 auto 48px;
-      padding: 0 16px;
+    /* Category tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      padding: 4px;
+      background: var(--cream-warm);
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
     }
-    .chat-container {
+    .tab {
+      padding: 8px 14px;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--charcoal-soft);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--maroon); }
+    .tab.active {
+      background: var(--maroon);
+      color: var(--cream);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .tab-count {
+      font-size: 11px;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    /* Recipe grid */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .recipe-card {
       background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(139, 44, 30, 0.12), 0 2px 8px rgba(139, 44, 30, 0.06);
-      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
       display: flex;
       flex-direction: column;
-      height: 600px;
-      max-height: 80vh;
+      gap: 10px;
+    }
+    .recipe-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(107, 31, 20, 0.1), 0 2px 6px rgba(107, 31, 20, 0.06);
+      transform: translateY(-1px);
+    }
+    .recipe-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .recipe-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.25;
+      flex: 1;
+    }
+    .recipe-price {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--maroon);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .recipe-desc {
+      font-size: 12.5px;
+      color: var(--charcoal-soft);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .recipe-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .dietary-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-radius: 4px;
+    }
+    .dietary-tag.veg {
+      background: rgba(92, 117, 72, 0.12);
+      color: var(--sage);
+      border: 1px solid rgba(92, 117, 72, 0.25);
+    }
+    .dietary-tag.vegan {
+      background: rgba(107, 142, 78, 0.15);
+      color: var(--leaf);
+      border: 1px solid rgba(107, 142, 78, 0.3);
+    }
+    .dietary-tag.lunch {
+      background: rgba(201, 89, 30, 0.1);
+      color: var(--saffron);
+      border: 1px solid rgba(201, 89, 30, 0.25);
+    }
+
+    /* Allergen badges */
+    .allergen-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .allergen-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      cursor: help;
+    }
+    .allergen-badge[data-allergen="milk"] { background: var(--a-milk); }
+    .allergen-badge[data-allergen="gluten"] { background: var(--a-gluten); }
+    .allergen-badge[data-allergen="eggs"] { background: var(--a-egg); }
+    .allergen-badge[data-allergen="tree_nuts"] { background: var(--a-nuts); }
+    .allergen-badge[data-allergen="peanuts"] { background: var(--a-peanut); }
+    .allergen-badge[data-allergen="fish"] { background: var(--a-fish); }
+    .allergen-badge[data-allergen="crustaceans"] { background: var(--a-shellfish); }
+    .allergen-badge[data-allergen="soybeans"] { background: var(--a-soy); }
+    .allergen-badge[data-allergen="sesame"] { background: var(--a-sesame); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .loading-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    /* ============ CHAT PANE (RIGHT) ============ */
+    .chat-pane {
+      background: var(--cream-warm);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-soft);
     }
     .chat-header {
       background: var(--charcoal);
@@ -199,11 +366,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      border-bottom: 2px solid var(--gold);
     }
     .chat-header-avatar {
-      width: 36px;
-      height: 36px;
-      background: var(--saffron);
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
       color: var(--white);
       border-radius: 50%;
       display: flex;
@@ -211,8 +379,9 @@
       justify-content: center;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 17px;
       flex-shrink: 0;
+      box-shadow: 0 0 0 2px var(--charcoal), 0 0 0 3px var(--gold);
     }
     .chat-header-text h3 {
       font-family: 'Playfair Display', serif;
@@ -221,9 +390,10 @@
       line-height: 1.2;
     }
     .chat-header-text p {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--cream-warm);
-      opacity: 0.8;
+      opacity: 0.75;
+      margin-top: 1px;
     }
     .chat-status-dot {
       width: 8px;
@@ -231,79 +401,121 @@
       background: #5C9C5C;
       border-radius: 50%;
       margin-left: auto;
-      box-shadow: 0 0 0 3px rgba(92, 156, 92, 0.2);
+      box-shadow: 0 0 0 3px rgba(92, 156, 92, 0.25);
     }
 
     #messages {
       flex: 1;
       overflow-y: auto;
-      padding: 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      background: var(--cream);
+      gap: 12px;
     }
     #messages::-webkit-scrollbar { width: 6px; }
-    #messages::-webkit-scrollbar-track { background: transparent; }
     #messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
+    .welcome-message {
+      text-align: center;
+      padding: 12px 8px 4px;
+      color: var(--charcoal-soft);
+    }
+    .welcome-message .namaste {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 2px;
+    }
+    .welcome-message .greeting {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .welcome-message p {
+      font-size: 12.5px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .welcome-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 200px;
+      margin: 12px auto;
+    }
+    .welcome-divider::before,
+    .welcome-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+    .welcome-divider span {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
     .message {
-      max-width: 85%;
-      padding: 12px 16px;
-      border-radius: 16px;
-      font-size: 14.5px;
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
       white-space: pre-wrap;
       word-wrap: break-word;
-      animation: fadeIn 0.3s ease-out;
+      animation: fadeIn 0.25s ease-out;
+      line-height: 1.5;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .message.user {
       align-self: flex-end;
-      background: var(--user-bubble);
-      color: var(--user-text);
+      background: var(--maroon);
+      color: var(--cream);
       border-bottom-right-radius: 4px;
     }
     .message.bot {
       align-self: flex-start;
-      background: var(--bot-bubble);
-      color: var(--bot-text);
-      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--charcoal);
+      border: 1px solid var(--border-soft);
       border-bottom-left-radius: 4px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .message.bot strong { font-weight: 600; color: var(--curry-red); }
+    .message.bot strong { font-weight: 600; color: var(--maroon); }
 
     .sources {
       align-self: flex-start;
-      max-width: 85%;
-      font-size: 11.5px;
-      color: var(--charcoal-soft);
-      margin-top: -6px;
-      padding: 0 16px;
+      max-width: 88%;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: -4px;
+      padding: 0 14px;
       font-style: italic;
-      opacity: 0.75;
     }
 
     .thinking {
       align-self: flex-start;
       color: var(--charcoal-soft);
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-style: italic;
-      padding: 8px 16px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .thinking-dots {
       display: inline-flex;
       gap: 3px;
     }
     .thinking-dots span {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       background: var(--saffron);
       border-radius: 50%;
       animation: thinking-bounce 1.4s ease-in-out infinite;
@@ -312,67 +524,46 @@
     .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes thinking-bounce {
       0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-      30% { transform: translateY(-4px); opacity: 1; }
+      30% { transform: translateY(-3px); opacity: 1; }
     }
 
-    /* Suggestion chips inside chat */
     .suggestions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 0 20px 16px;
-      background: var(--cream);
+      gap: 6px;
+      padding: 0 18px 12px;
     }
     .suggestion-chip {
-      padding: 8px 14px;
+      padding: 6px 11px;
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      font-size: 13px;
-      color: var(--curry-red);
+      border-radius: 16px;
+      font-size: 11.5px;
+      color: var(--maroon);
       cursor: pointer;
       font-family: inherit;
       transition: all 0.15s ease;
-      white-space: nowrap;
+      font-weight: 500;
     }
     .suggestion-chip:hover {
-      background: var(--curry-red);
+      background: var(--maroon);
       color: var(--white);
-      border-color: var(--curry-red);
-    }
-
-    /* Welcome message in chat */
-    .welcome-message {
-      align-self: center;
-      text-align: center;
-      padding: 24px 16px 8px;
-      color: var(--charcoal-soft);
-    }
-    .welcome-message h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      color: var(--charcoal);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .welcome-message p {
-      font-size: 13.5px;
-      max-width: 380px;
+      border-color: var(--maroon);
     }
 
     form#askForm {
-      padding: 14px 16px;
+      padding: 12px 14px;
       background: var(--white);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-soft);
       display: flex;
       gap: 8px;
     }
     #questionInput {
       flex: 1;
-      padding: 12px 16px;
-      font-size: 14.5px;
+      padding: 10px 14px;
+      font-size: 13.5px;
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 22px;
       outline: none;
       font-family: inherit;
       background: var(--cream);
@@ -383,150 +574,372 @@
       border-color: var(--saffron);
       background: var(--white);
     }
-    #questionInput::placeholder {
-      color: var(--charcoal-soft);
-      opacity: 0.6;
-    }
+    #questionInput::placeholder { color: var(--muted); opacity: 0.7; }
     #sendBtn {
-      padding: 0 22px;
-      font-size: 14px;
+      padding: 0 18px;
+      font-size: 13px;
       font-weight: 600;
       background: var(--saffron);
       color: var(--white);
       border: none;
-      border-radius: 24px;
+      border-radius: 22px;
       cursor: pointer;
       font-family: inherit;
       transition: background 0.15s;
     }
-    #sendBtn:hover:not(:disabled) { background: var(--saffron-dark); }
+    #sendBtn:hover:not(:disabled) { background: var(--saffron-light); }
     #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .chat-disclaimer {
-      padding: 8px 16px 12px;
+      padding: 6px 14px 10px;
       background: var(--white);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--charcoal-soft);
       text-align: center;
       line-height: 1.4;
-      border-top: 1px solid var(--border);
     }
-    .chat-disclaimer strong { color: var(--curry-red); }
+    .chat-disclaimer strong { color: var(--maroon); }
 
-    /* ===== FOOTER ===== */
-    footer.site-footer {
-      background: var(--charcoal);
-      color: var(--cream-warm);
-      padding: 32px 24px 24px;
-      text-align: center;
-      font-size: 13px;
+    /* ============ DETAIL PANEL ============ */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 37, 34, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
-    .site-footer-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
+    .detail-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .detail-panel {
+      position: fixed;
+      top: 60px;
+      bottom: 0;
+      right: 420px;
+      width: min(520px, 50vw);
+      background: var(--white);
+      box-shadow: -8px 0 24px rgba(0,0,0,0.12);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-panel.open { transform: translateX(0); }
+
+    .detail-header {
+      padding: 20px 24px 16px;
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--curry-red) 100%);
+      color: var(--cream);
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+    }
+    .detail-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: rgba(251, 244, 232, 0.15);
+      border: 1px solid rgba(251, 244, 232, 0.3);
+      color: var(--cream);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .detail-close:hover { background: rgba(251, 244, 232, 0.25); }
+    .detail-category {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--turmeric);
       font-weight: 600;
-      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .detail-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
       margin-bottom: 8px;
+      padding-right: 40px;
     }
-    .site-footer-info {
-      opacity: 0.85;
-      margin-bottom: 4px;
+    .detail-price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
     }
-    .site-footer-fineprint {
+    .detail-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--turmeric);
+    }
+    .detail-availability {
       font-size: 11px;
-      margin-top: 16px;
-      opacity: 0.5;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cream-warm);
+      opacity: 0.85;
+      padding: 3px 9px;
+      background: rgba(251, 244, 232, 0.12);
+      border-radius: 4px;
     }
 
-    /* ===== MOBILE OPTIMIZATION ===== */
-    @media (max-width: 600px) {
-      .hero { padding: 36px 20px 44px; }
-      .hero-stats { gap: 20px; }
-      .intro { padding: 32px 20px 16px; }
-      .chat-wrapper { padding: 0 12px; margin-bottom: 32px; }
-      .chat-container { height: 540px; max-height: 75vh; }
-      .suggestions { padding: 0 16px 12px; }
-      form#askForm { padding: 12px; }
-      #questionInput { font-size: 16px; } /* prevents iOS zoom on focus */
+    .detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 24px;
+    }
+    .detail-body::-webkit-scrollbar { width: 6px; }
+    .detail-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    .detail-section { margin-bottom: 20px; }
+    .detail-section:last-child { margin-bottom: 0; }
+    .detail-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .detail-description {
+      font-size: 14px;
+      color: var(--charcoal-soft);
+      line-height: 1.6;
+    }
+
+    .detail-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .detail-tags-row .dietary-tag { font-size: 11px; padding: 3px 9px; }
+
+    .ingredient-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ingredient-list li {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      background: var(--cream-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      color: var(--charcoal);
+    }
+
+    .allergen-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .allergen-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid;
+    }
+    .allergen-chip.present { font-weight: 600; }
+    .allergen-chip.may-contain {
+      font-style: italic;
+      opacity: 0.85;
+      background: var(--cream-warm);
+    }
+    .allergen-chip[data-allergen="milk"] { border-color: var(--a-milk); color: var(--a-milk); }
+    .allergen-chip[data-allergen="gluten"] { border-color: var(--a-gluten); color: var(--a-gluten); }
+    .allergen-chip[data-allergen="eggs"] { border-color: var(--a-egg); color: var(--a-egg); }
+    .allergen-chip[data-allergen="tree_nuts"] { border-color: var(--a-nuts); color: var(--a-nuts); }
+    .allergen-chip[data-allergen="peanuts"] { border-color: var(--a-peanut); color: var(--a-peanut); }
+    .allergen-chip[data-allergen="fish"] { border-color: var(--a-fish); color: var(--a-fish); }
+    .allergen-chip[data-allergen="crustaceans"] { border-color: var(--a-shellfish); color: var(--a-shellfish); }
+    .allergen-chip[data-allergen="soybeans"] { border-color: var(--a-soy); color: var(--a-soy); }
+    .allergen-chip[data-allergen="sesame"] { border-color: var(--a-sesame); color: var(--a-sesame); }
+    .allergen-empty {
+      font-size: 13px;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .prep-notes {
+      font-size: 12.5px;
+      color: var(--charcoal-soft);
+      line-height: 1.55;
+      font-style: italic;
+      padding: 10px 12px;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .detail-footer {
+      padding: 14px 20px;
+      background: var(--cream-warm);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      gap: 8px;
+    }
+    .ask-about-btn {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--maroon);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .ask-about-btn:hover { background: var(--curry-red); }
+
+    /* ============ MOBILE ============ */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+      }
+      .layout::before { display: none; }
+      .menu-pane {
+        height: auto;
+        overflow-y: visible;
+        padding: 16px 16px 100px;
+      }
+      .chat-pane {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 70vh;
+        max-height: 600px;
+        border-left: none;
+        border-top: 2px solid var(--gold);
+        transform: translateY(calc(100% - 56px));
+        transition: transform 0.3s ease;
+        z-index: 40;
+        box-shadow: 0 -8px 24px rgba(0,0,0,0.12);
+      }
+      .chat-pane.expanded { transform: translateY(0); }
+      .chat-header { cursor: pointer; }
+      .chat-toggle-hint {
+        font-size: 10px;
+        color: var(--cream-warm);
+        opacity: 0.7;
+        margin-left: auto;
+        margin-right: 6px;
+      }
+      .detail-panel {
+        top: 0;
+        right: 0;
+        width: 100%;
+        z-index: 70;
+        transform: translateX(100%);
+      }
+      .recipe-grid { grid-template-columns: 1fr; }
+      .topbar-info { display: none; }
+      #questionInput { font-size: 16px; }
+    }
+    @media (min-width: 901px) {
+      .chat-toggle-hint { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== HERO ===== -->
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-logo">Harvest House</div>
-      <h1>Authentic Andhra & Hyderabadi Cuisine</h1>
-      <p class="hero-tagline">Slow-cooked biryanis, hand-ground masalas, and the warm hospitality of South India.</p>
-      <p class="hero-description">
-        From our signature Hyderabadi Dum Biryani simmered with 30+ spices over 75 minutes,
-        to the bright tang of Gongura Goat and the smoky depth of Ulavacharu — every dish
-        honors the recipes of Andhra Pradesh and Telangana.
-      </p>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-number">100+</div>
-          <div class="hero-stat-label">Menu items</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number">30+</div>
-          <div class="hero-stat-label">Spices per biryani</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number">75min</div>
-          <div class="hero-stat-label">Slow-cooked dum</div>
-        </div>
-      </div>
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-name">Harvest House</div>
+      <div class="brand-tagline">Andhra · Hyderabadi · Indian</div>
     </div>
-  </header>
+    <div class="topbar-info">
+      <div><strong>Lunch</strong> 11am–4pm · <strong>Dinner</strong> 5pm–10pm</div>
+      <div>Open daily</div>
+    </div>
+  </div>
 
-  <!-- ===== INTRO ===== -->
-  <section class="intro">
-    <div class="intro-eyebrow">Menu Assistant</div>
-    <h2>Have a question about our menu?</h2>
-    <p>
-      Ask about ingredients, allergens, dietary options, prices, or what's available at lunch.
-      Our AI assistant has read every recipe and is ready to help.
-    </p>
-    <p class="intro-note">
-      <strong>Heads up:</strong> This is a beta. For severe allergies, always confirm with our
-      kitchen staff before ordering — ingredients and preparation methods can vary.
-    </p>
-  </section>
+  <!-- ============ MAIN LAYOUT ============ -->
+  <div class="layout">
 
-  <!-- ===== CHAT ===== -->
-  <div class="chat-wrapper">
-    <div class="chat-container">
-      <div class="chat-header">
+    <!-- ============ MENU PANE (LEFT) ============ -->
+    <main class="menu-pane">
+      <div class="menu-header">
+        <div class="menu-title-block">
+          <div class="menu-title-eyebrow">Our Menu</div>
+          <h2>Browse our dishes</h2>
+        </div>
+        <div class="menu-stats" id="menuStats">Loading…</div>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="recipe-grid" id="recipeGrid">
+        <div class="loading-state">Loading menu…</div>
+      </div>
+    </main>
+
+    <!-- ============ CHAT PANE (RIGHT) ============ -->
+    <aside class="chat-pane" id="chatPane">
+      <div class="chat-header" id="chatHeader">
         <div class="chat-header-avatar">H</div>
         <div class="chat-header-text">
-          <h3>Harvest Menu Assistant</h3>
-          <p>Ask about dishes, ingredients, allergens</p>
+          <h3>Menu Assistant</h3>
+          <p>Ask about ingredients & allergens</p>
         </div>
+        <span class="chat-toggle-hint">Tap to open</span>
         <div class="chat-status-dot" title="Online"></div>
       </div>
 
       <div id="messages">
         <div class="welcome-message" id="welcomeMessage">
-          <h4>Namaste, welcome to Harvest House</h4>
-          <p>I can help you explore our menu. Try one of the suggestions below, or ask anything.</p>
+          <div class="namaste">नमस्ते</div>
+          <div class="greeting">Welcome to Harvest House</div>
+          <div class="welcome-divider"><span>✦</span></div>
+          <p>Tap a dish on the left for details, or ask me anything about our menu.</p>
         </div>
       </div>
 
       <div class="suggestions" id="suggestions">
-        <button class="suggestion-chip" data-q="What biryanis do you have?">🍚 What biryanis do you have?</button>
-        <button class="suggestion-chip" data-q="I'm vegetarian. What do you recommend?">🌿 Vegetarian options</button>
-        <button class="suggestion-chip" data-q="What dishes are dairy-free?">🥛 Dairy-free options</button>
-        <button class="suggestion-chip" data-q="I have a peanut allergy. What can I order safely?">🥜 Peanut allergy</button>
-        <button class="suggestion-chip" data-q="What's available for lunch?">⏰ Lunch specials</button>
+        <button class="suggestion-chip" data-q="What dishes are dairy-free?">Dairy-free options</button>
+        <button class="suggestion-chip" data-q="I'm vegan. What can I order?">Vegan options</button>
+        <button class="suggestion-chip" data-q="I have a peanut allergy. What's safe?">Peanut allergy</button>
+        <button class="suggestion-chip" data-q="What's available for lunch?">Lunch specials</button>
       </div>
 
       <form id="askForm">
         <input
           type="text"
           id="questionInput"
-          placeholder="Ask about the menu, ingredients, allergens..."
+          placeholder="Ask about the menu..."
           autocomplete="off"
           required
           maxlength="500"
@@ -535,23 +948,78 @@
       </form>
 
       <div class="chat-disclaimer">
-        For severe allergies, please <strong>confirm with our kitchen staff</strong> before ordering.
+        For severe allergies, please <strong>confirm with kitchen staff</strong> before ordering.
       </div>
-    </div>
+    </aside>
   </div>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="site-footer">
-    <div class="site-footer-name">Harvest House</div>
-    <div class="site-footer-info">Authentic Andhra & Hyderabadi Cuisine</div>
-    <div class="site-footer-info">Open daily • Lunch 11am–4pm • Dinner 5pm–10pm</div>
-    <div class="site-footer-fineprint">
-      Menu assistant powered by AI. Always verify allergens with staff for severe allergies.
+  <!-- ============ DETAIL PANEL ============ -->
+  <div class="detail-overlay" id="detailOverlay"></div>
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header">
+      <button class="detail-close" id="detailClose" aria-label="Close">✕</button>
+      <div class="detail-category" id="detailCategory"></div>
+      <h2 class="detail-name" id="detailName"></h2>
+      <div class="detail-price-row">
+        <span class="detail-price" id="detailPrice"></span>
+        <span class="detail-availability" id="detailAvailability" style="display:none;"></span>
+      </div>
     </div>
-  </footer>
+    <div class="detail-body" id="detailBody">
+      <!-- populated dynamically -->
+    </div>
+    <div class="detail-footer">
+      <button class="ask-about-btn" id="askAboutBtn">
+        Ask the assistant about this dish →
+      </button>
+    </div>
+  </aside>
 
   <script>
+    // ===================== Config =====================
     const API_URL = window.location.origin;
+    const ALLERGEN_LABELS = {
+      milk: "Milk",
+      gluten: "Wheat / Gluten",
+      eggs: "Eggs",
+      tree_nuts: "Tree Nuts",
+      peanuts: "Peanuts",
+      fish: "Fish",
+      crustaceans: "Shellfish",
+      soybeans: "Soy",
+      sesame: "Sesame",
+    };
+    const ALLERGEN_INITIALS = {
+      milk: "M",
+      gluten: "W",
+      eggs: "E",
+      tree_nuts: "N",
+      peanuts: "P",
+      fish: "F",
+      crustaceans: "S",
+      soybeans: "Sy",
+      sesame: "Se",
+    };
+    const CATEGORY_LABELS = {
+      biryani: "Biryani",
+      curry: "Curries",
+      appetizer: "Appetizers",
+      tandoor: "Tandoor",
+      bread: "Breads",
+      rice: "Rice & Sides",
+      beverage: "Beverages",
+      dessert: "Desserts",
+    };
+    const CATEGORY_ORDER = ["biryani", "curry", "appetizer", "tandoor", "bread", "rice", "beverage", "dessert"];
+
+    // ===================== State =====================
+    let allRecipes = [];
+    let activeCategory = "all";
+
+    // ===================== Elements =====================
+    const tabsEl = document.getElementById("tabs");
+    const recipeGridEl = document.getElementById("recipeGrid");
+    const menuStatsEl = document.getElementById("menuStats");
 
     const messagesEl = document.getElementById("messages");
     const welcomeEl = document.getElementById("welcomeMessage");
@@ -559,19 +1027,218 @@
     const formEl = document.getElementById("askForm");
     const inputEl = document.getElementById("questionInput");
     const sendBtn = document.getElementById("sendBtn");
+    const chatPane = document.getElementById("chatPane");
+    const chatHeader = document.getElementById("chatHeader");
 
-    // Suggestion chips submit directly
-    document.querySelectorAll(".suggestion-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        askQuestion(btn.dataset.q);
+    const detailOverlay = document.getElementById("detailOverlay");
+    const detailPanel = document.getElementById("detailPanel");
+    const detailClose = document.getElementById("detailClose");
+    const detailCategory = document.getElementById("detailCategory");
+    const detailName = document.getElementById("detailName");
+    const detailPrice = document.getElementById("detailPrice");
+    const detailAvailability = document.getElementById("detailAvailability");
+    const detailBody = document.getElementById("detailBody");
+    const askAboutBtn = document.getElementById("askAboutBtn");
+
+    let currentDetailRecipe = null;
+
+    // ===================== Recipe loading =====================
+    async function loadRecipes() {
+      try {
+        const res = await fetch(`${API_URL}/recipes`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allRecipes = data.recipes || [];
+        menuStatsEl.textContent = `${data.verified_count} verified dishes`;
+        renderTabs();
+        renderRecipes();
+      } catch (err) {
+        console.error("Failed to load recipes:", err);
+        recipeGridEl.innerHTML = '<div class="empty-state">Could not load menu. Please refresh the page.</div>';
+        menuStatsEl.textContent = "Menu unavailable";
+      }
+    }
+
+    function renderTabs() {
+      const counts = { all: allRecipes.length };
+      for (const r of allRecipes) {
+        counts[r.category] = (counts[r.category] || 0) + 1;
+      }
+      const cats = ["all", ...CATEGORY_ORDER.filter(c => counts[c] > 0)];
+      tabsEl.innerHTML = cats.map(c => `
+        <button class="tab ${c === activeCategory ? "active" : ""}" data-cat="${c}">
+          ${c === "all" ? "All" : CATEGORY_LABELS[c] || c}
+          <span class="tab-count">(${counts[c] || 0})</span>
+        </button>
+      `).join("");
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          tabsEl.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
+          renderRecipes();
+        });
       });
+    }
+
+    function renderRecipes() {
+      const filtered = activeCategory === "all"
+        ? allRecipes
+        : allRecipes.filter(r => r.category === activeCategory);
+
+      if (filtered.length === 0) {
+        recipeGridEl.innerHTML = '<div class="empty-state">No dishes in this category yet.</div>';
+        return;
+      }
+
+      recipeGridEl.innerHTML = filtered.map(r => {
+        const allergenBadges = (r.allergens_present || []).map(a => `
+          <span class="allergen-badge" data-allergen="${a}" title="Contains ${ALLERGEN_LABELS[a] || a}">${ALLERGEN_INITIALS[a] || "?"}</span>
+        `).join("");
+        const tags = renderDietaryTags(r);
+        const priceText = r.price_usd ? `$${r.price_usd.toFixed(2)}` : "";
+
+        return `
+          <div class="recipe-card" data-id="${r.id}" tabindex="0" role="button" aria-label="View details for ${escapeAttr(r.name)}">
+            <div class="recipe-card-header">
+              <div class="recipe-name">${escapeHtml(r.name)}</div>
+              <div class="recipe-price">${priceText}</div>
+            </div>
+            <div class="recipe-desc">${escapeHtml(r.description)}</div>
+            <div class="recipe-footer">
+              <div class="recipe-tags">${tags}</div>
+              <div class="allergen-badges">${allergenBadges}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      recipeGridEl.querySelectorAll(".recipe-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const recipe = allRecipes.find(r => r.id === card.dataset.id);
+          if (recipe) openDetail(recipe);
+        });
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      });
+    }
+
+    function renderDietaryTags(r) {
+      const tags = [];
+      const dt = r.dietary_tags || [];
+      if (dt.includes("vegan")) {
+        tags.push('<span class="dietary-tag vegan">VEGAN</span>');
+      } else if (dt.includes("vegetarian")) {
+        tags.push('<span class="dietary-tag veg">VEG</span>');
+      }
+      if (r.available_during && r.available_during !== "all day") {
+        tags.push('<span class="dietary-tag lunch">LUNCH ONLY</span>');
+      }
+      return tags.join("");
+    }
+
+    // ===================== Detail panel =====================
+    function openDetail(recipe) {
+      currentDetailRecipe = recipe;
+      detailCategory.textContent = CATEGORY_LABELS[recipe.category] || recipe.category;
+      detailName.textContent = recipe.name;
+      detailPrice.textContent = recipe.price_usd ? `$${recipe.price_usd.toFixed(2)}` : "";
+      if (recipe.available_during && recipe.available_during !== "all day") {
+        detailAvailability.textContent = recipe.available_during;
+        detailAvailability.style.display = "inline-block";
+      } else {
+        detailAvailability.style.display = "none";
+      }
+
+      const dietaryTags = renderDietaryTags(recipe);
+
+      const ingredients = (recipe.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join("");
+
+      const presentAllergens = (recipe.allergens_present || []).map(a => `
+        <span class="allergen-chip present" data-allergen="${a}">
+          <span class="allergen-badge" data-allergen="${a}">${ALLERGEN_INITIALS[a] || "?"}</span>
+          ${ALLERGEN_LABELS[a] || a}
+        </span>
+      `).join("");
+
+      const mayContain = (recipe.allergens_may_contain || []).map(a => `
+        <span class="allergen-chip may-contain" data-allergen="${a}">
+          ${ALLERGEN_LABELS[a] || a}
+        </span>
+      `).join("");
+
+      detailBody.innerHTML = `
+        ${dietaryTags ? `<div class="detail-tags-row">${dietaryTags}</div>` : ""}
+
+        <div class="detail-section">
+          <div class="detail-section-title">Description</div>
+          <div class="detail-description">${escapeHtml(recipe.description)}</div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">Ingredients</div>
+          <ul class="ingredient-list">${ingredients}</ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">Contains</div>
+          ${presentAllergens
+            ? `<div class="allergen-list">${presentAllergens}</div>`
+            : '<div class="allergen-empty">No major allergens detected</div>'}
+        </div>
+
+        ${mayContain ? `
+          <div class="detail-section">
+            <div class="detail-section-title">May Contain Traces Of</div>
+            <div class="allergen-list">${mayContain}</div>
+          </div>
+        ` : ""}
+
+        ${recipe.preparation_notes ? `
+          <div class="detail-section">
+            <div class="detail-section-title">Kitchen Notes</div>
+            <div class="prep-notes">${escapeHtml(recipe.preparation_notes)}</div>
+          </div>
+        ` : ""}
+      `;
+
+      detailOverlay.classList.add("open");
+      detailPanel.classList.add("open");
+      detailPanel.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetail() {
+      detailOverlay.classList.remove("open");
+      detailPanel.classList.remove("open");
+      detailPanel.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      currentDetailRecipe = null;
+    }
+
+    detailClose.addEventListener("click", closeDetail);
+    detailOverlay.addEventListener("click", closeDetail);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && detailPanel.classList.contains("open")) closeDetail();
     });
 
-    function addMessage(text, role) {
-      if (welcomeEl) welcomeEl.remove();
-      if (suggestionsEl && suggestionsEl.parentNode) {
-        suggestionsEl.style.display = "none"; // hide after first interaction
+    askAboutBtn.addEventListener("click", () => {
+      if (!currentDetailRecipe) return;
+      const q = `Tell me about the ${currentDetailRecipe.name} — ingredients and any allergens I should know about.`;
+      closeDetail();
+      if (window.innerWidth < 901) {
+        chatPane.classList.add("expanded");
       }
+      askQuestion(q);
+    });
+
+    // ===================== Chat =====================
+    function addMessage(text, role) {
+      if (welcomeEl && welcomeEl.parentNode) welcomeEl.remove();
+      if (suggestionsEl) suggestionsEl.style.display = "none";
       const div = document.createElement("div");
       div.className = `message ${role}`;
       div.innerHTML = escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -599,7 +1266,11 @@
     }
 
     function escapeHtml(s) {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      if (s == null) return "";
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, "&quot;");
     }
 
     async function askQuestion(question) {
@@ -614,25 +1285,18 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question }),
         });
-
         thinkingEl.remove();
-
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
-          const msg = errData.detail || "Sorry, something went wrong. Please ask our staff directly.";
-          addMessage(msg, "bot");
+          addMessage(errData.detail || "Sorry, something went wrong. Please ask our staff.", "bot");
           return;
         }
-
         const data = await res.json();
         addMessage(data.answer, "bot");
         addSources(data.retrieved_recipes);
       } catch (err) {
         thinkingEl.remove();
-        addMessage(
-          "I can't reach the menu service right now. Please ask our staff or try again in a moment.",
-          "bot"
-        );
+        addMessage("I can't reach the menu service right now. Please ask our staff or try again in a moment.", "bot");
         console.error(err);
       } finally {
         sendBtn.disabled = false;
@@ -641,6 +1305,13 @@
       }
     }
 
+    document.querySelectorAll(".suggestion-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (window.innerWidth < 901) chatPane.classList.add("expanded");
+        askQuestion(btn.dataset.q);
+      });
+    });
+
     formEl.addEventListener("submit", e => {
       e.preventDefault();
       const q = inputEl.value.trim();
@@ -648,6 +1319,16 @@
       inputEl.value = "";
       askQuestion(q);
     });
+
+    // Mobile: tap chat header to expand/collapse
+    chatHeader.addEventListener("click", () => {
+      if (window.innerWidth < 901) {
+        chatPane.classList.toggle("expanded");
+      }
+    });
+
+    // ===================== Init =====================
+    loadRecipes();
   </script>
 </body>
 </html>

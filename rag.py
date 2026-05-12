@@ -1,5 +1,5 @@
 """
-Core RAG logic for Royal Bezawada House (RBH) recipe and allergy assistant.
+Core RAG logic for Harvest House recipe and allergy assistant.
 
 Allergens tracked: US FDA 9 (gluten/wheat, crustaceans, eggs, fish, peanuts,
 soybeans, milk, tree_nuts, sesame).
@@ -20,10 +20,11 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 CLAUDE_MODEL = "claude-haiku-4-5-20251001"
 TOP_K = 5  # retrieve more for a larger menu
 
-SYSTEM_PROMPT = """You are a helpful assistant for the restaurant Royal Bezawada House (RBH), \
-which serves Andhra, Hyderabadi, and Indian cuisine including biryanis, curries, breads, and desserts. \
-Your job is to answer customer questions about the menu, ingredients, allergens, and dietary options. \
-Below are recipes retrieved from our database that may be relevant to the customer's question.
+SYSTEM_PROMPT = """You are a helpful assistant for the restaurant Harvest House, \
+which serves authentic Andhra, Hyderabadi, and Indian cuisine including biryanis, \
+curries, breads, and desserts. Your job is to answer customer questions about the \
+menu, ingredients, allergens, and dietary options. Below are recipes retrieved from \
+our database that may be relevant to the customer's question.
 
 CRITICAL RULES — these protect customers with allergies and you must follow them strictly:
 
@@ -60,7 +61,10 @@ Some items are lunch-only (11am-4pm) — mention this when relevant.
 9. ALLERGEN LIST: We track the US FDA 9 major allergens: wheat/gluten, crustaceans, \
 eggs, fish, peanuts, soybeans, milk/dairy, tree nuts, sesame. We do not separately \
 track celery, mustard, sulphites, lupin, or molluscs — if a customer asks specifically \
-about these, advise them to confirm with kitchen staff."""
+about these, advise them to confirm with kitchen staff.
+
+10. REFER TO THE RESTAURANT AS "HARVEST HOUSE" — never "Royal Bezawada House", \
+"Royal Biryani House", "RBH", or any other variation. Always "Harvest House"."""
 
 
 def get_clients():
@@ -87,7 +91,6 @@ def retrieve_recipes(question_embedding: list[float], k: int = TOP_K) -> list[di
     if collection.count() == 0:
         return []
 
-    # cap k at actual collection size
     actual_k = min(k, collection.count())
     results = collection.query(query_embeddings=[question_embedding], n_results=actual_k)
 
@@ -141,7 +144,7 @@ def answer_question(question: str) -> dict:
 
 
 if __name__ == "__main__":
-    print("RBH RAG — interactive test")
+    print("Harvest House RAG — interactive test")
     print("Type a question (or 'quit' to exit)\n")
     while True:
         try:

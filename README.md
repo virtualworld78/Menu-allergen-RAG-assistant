@@ -1,77 +1,90 @@
-# RBH Recipe Data — v1
+# Harvest House: Menu and Allergen RAG Assistant
 
-This bundle contains:
+A retrieval-augmented chatbot that answers restaurant customers' questions about dishes, ingredients, prices and allergens. Every answer is grounded in the restaurant's own recipe data. When the data does not cover a question, the bot says so and sends the customer to staff.
 
-- **`recipes/`** — 109 recipe JSON files covering all menu items
-- **`ingest.py`** — updated ingestion script (only embeds verified recipes)
-- **`rag.py`** — updated RAG logic with FDA 9 allergens and RBH-specific system prompt
-- **`build_chef_review.py`** — generates a CSV for the chef
-- **`apply_chef_review.py`** — applies the chef's CSV approvals back to JSON files
+Built to show a production-minded RAG pattern: safety rules first, a human review gate on the data, and a repeatable accuracy test.
 
-## Important: all recipes start unverified
+> **Demo data notice:** the 109 recipes in `recipes/` are sample data. Ingredients and allergen tags were AI-generated from typical Indian-restaurant patterns and have not been chef-approved. Do not use this data for real allergy decisions. See [docs/DATA_NOTES.md](docs/DATA_NOTES.md).
 
-Every recipe has `"verified": false`. The ingestion script will not embed unverified recipes. This is intentional — it forces a human review before any recipe goes live to customers.
+## What it does
 
-## Chef review workflow
+- Answers questions like "Which biryanis are nut-free?" or "Does butter chicken contain dairy?" in 2 to 4 sentences.
+- Tracks the US FDA top 9 allergens and always surfaces cross-contamination notes.
+- Refuses medical advice and anything outside the menu database, using fixed refusal wording.
+- Cites at most one source from a small allowlist of government health sites.
+- Serves a menu page and chat widget (`frontend/index.html`) through a FastAPI backend.
 
-```bash
-# 1. Generate the review CSV
-python build_chef_review.py
+## Architecture
 
-# 2. Open chef_review.csv in Excel or Google Sheets
-#    Chef fills in:
-#    - chef_approved column: "yes" or "no" for each row
-#    - chef_corrections column: "Chef Name" (gets stored as verified_by)
-
-# 3. Apply the CSV back to JSON files
-python apply_chef_review.py chef_review.csv
-
-# 4. Re-embed and restart server
-python ingest.py
-# (or git push to trigger Railway redeploy)
+```
+ Recipe JSON files (recipes/)
+        |  verified == true only
+        v
+  ingest.py --> OpenAI text-embedding-3-small --> ChromaDB (chroma_db/)
+                                                      ^
+ Customer question --> server.py (FastAPI /ask)       | top-5 similarity search
+        |                                             |
+        v                                             |
+     rag.py: embed question ---------------------------
+        |
+        v
+  Claude (claude-haiku-4-5) + 12-rule safety system prompt + retrieved recipes
+        |
+        v
+  Grounded answer + list of retrieved dishes
 ```
 
-## To get started quickly without full chef review
+Design choices:
 
-If you want to test the system end-to-end with the AI-generated data first (NOT for production):
+- **One document per dish.** Each recipe is turned into one text passage (name, price, description, ingredients, allergens, may-contain, diet tags, prep notes). Dishes are short and self-contained, so splitting them further would separate an allergen from its dish.
+- **Verification gate.** `ingest.py` embeds only recipes with `"verified": true`. A chef review loop (`build_chef_review.py` then `apply_chef_review.py`) flips that flag.
+- **Safety lives in the prompt and is tested.** `rag.py` holds the system prompt. Change it only with a re-run of the evaluation below.
+
+## Run it locally
 
 ```bash
-# Quick-flip ALL recipes to verified=true (FOR TESTING ONLY)
-python -c "
-import json, pathlib
-for p in pathlib.Path('recipes').glob('*.json'):
-    r = json.load(open(p))
-    r['verified'] = True
-    r['verified_by'] = 'AI-generated v1 — TESTING ONLY, not chef-approved'
-    json.dump(r, open(p, 'w'), indent=2, ensure_ascii=False)
-"
-
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # or create .env with the two keys below
+# OPENAI_API_KEY=...   ANTHROPIC_API_KEY=...
 python ingest.py
+uvicorn server:app --reload --port 8000
 ```
 
-## Allergen tracking
+Open http://localhost:8000. API: `POST /ask` with `{"question": "..."}`. Health check: `GET /health`.
 
-We track the US FDA 9 major allergens:
-- wheat (gluten)
-- crustaceans
-- eggs
-- fish
-- peanuts
-- soybeans
-- milk / dairy
-- tree nuts (includes coconut per FDA)
-- sesame
+Deploy: `Procfile` runs ingest and the server, for Railway or any similar host.
 
-We do not track celery, mustard, sulphites, lupin, or molluscs.
+## Accuracy evaluation
 
-## Data quality note
+`eval/test_cases.json` has 25 questions across six groups: allergen lookup, dietary filter, price, cross-contamination, medical-advice refusal, and out-of-scope refusal. Each case lists the dishes retrieval should return and phrases the answer must or must not contain.
 
-The ingredient lists and allergen tagging were generated by AI based on typical
-Indian-restaurant ingredient patterns. They are EDUCATED GUESSES, not authoritative.
+```bash
+python eval/run_eval.py            # full run, calls the OpenAI and Anthropic APIs
+python eval/run_eval.py --retrieval-only   # retrieval hit rate only, embeddings only
+```
 
-Common things the chef will likely correct:
-- Specific oil used (vegetable vs peanut vs sesame)
-- Whether yogurt is added to a particular dish
-- Whether cashews are in a particular biryani recipe
-- Exact spice blend compositions
-- Cross-contamination realities specific to your kitchen layout
+It reports:
+
+- **Retrieval hit rate:** share of cases where the expected dish is in the top 5.
+- **Answer checks:** required phrases present (disclaimer, refusal wording), forbidden phrases absent (invented allergens, medical claims).
+- A per-group table and the failing cases, saved to `eval/results.json`.
+
+Results from your own run are the numbers to quote. None are claimed here until the script has been run against the data you deploy with.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `rag.py` | Retrieval, prompt, and answer generation |
+| `ingest.py` | Builds the vector store from verified recipes |
+| `server.py` | FastAPI app: `/`, `/health`, `/recipes`, `/ask` |
+| `frontend/index.html` | Menu and chat UI |
+| `recipes/` | Sample recipe data (109 dishes) |
+| `eval/` | Test questions and evaluation script |
+| `build_chef_review.py`, `apply_chef_review.py` | Human review workflow |
+| `docs/DATA_NOTES.md` | Data provenance and review notes |
+
+## Stack
+
+Python 3.11, FastAPI, ChromaDB, OpenAI embeddings, Anthropic Claude, vanilla JS frontend.
